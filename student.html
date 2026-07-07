@@ -1,0 +1,4079 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중학교 교육과정 편제 점검시스템 – 로그인 전 화면 | 강원특별자치도교육청</title>
+  <meta name="description" content="강원특별자치도교육청 중학교 교육과정 편제 점검시스템 로그인 전 화면" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── 채널 토글 스위치 ── */
+    .ch-switch {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      margin-left: 16px;
+      background: var(--gray-100);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 0;
+    }
+
+    .ch-indicator {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      height: calc(100% - 6px);
+      border-radius: 9999px;
+      background: white;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ch-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: none;
+      border-radius: 9999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-500);
+      cursor: pointer;
+      transition: color 0.2s;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ch-btn.active {
+      color: var(--teal-700);
+    }
+
+
+
+    .ch-btn[data-coming] {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* ── 최신 UI/UX 트렌드 모던 리스트 카드 ── */
+    .modern-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .modern-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .m-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .m-card:hover {
+      box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.08);
+      border-color: var(--gray-300);
+    }
+
+    .m-card-header {
+      padding: 20px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .m-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .m-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .m-icon-box.blue {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .m-icon-box.purple {
+      background: #faf5ff;
+      color: #9333ea;
+    }
+
+    .m-icon-box.teal {
+      background: #f0fdf4;
+      color: #0d9488;
+    }
+
+    .m-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .m-more-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-400);
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .m-more-btn:hover {
+      color: var(--teal-600);
+      background: var(--gray-50);
+    }
+
+    .m-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .m-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid transparent;
+    }
+
+    .m-item:hover {
+      background: #f8fafc;
+      transform: translateX(4px);
+      border-color: #e2e8f0;
+    }
+
+    .m-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .m-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .m-badge.imp {
+      background: #fef2f2;
+      color: #ef4444;
+    }
+
+    .m-badge.imp2 {
+      background: #f5f6fd;
+      color: #1f3bdd;
+    }
+
+    .m-badge.imp3 {
+      background: #f8fff6;
+      color: #2364096e;
+    }
+
+    .m-badge.norm {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .m-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-800);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-item:hover .m-title {
+      color: var(--teal-700);
+    }
+
+    .m-date {
+      font-size: 12px;
+      color: var(--gray-400);
+      flex-shrink: 0;
+      margin-left: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 자료실 파일 뱃지 */
+    .file-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .file-pill.pdf {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .file-pill.hwp {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .file-pill.xls {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .file-pill.zip {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .file-dl-icon {
+      color: var(--gray-300);
+      transition: color 0.2s;
+    }
+
+    .m-item:hover .file-dl-icon {
+      color: var(--teal-600);
+    }
+
+    /* 캘린더 날짜 큐브 */
+    .cal-cube {
+      width: 38px;
+      height: 38px;
+      background: var(--gray-100);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .cal-month {
+      background: var(--teal-600);
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      width: 100%;
+      text-align: center;
+      line-height: 14px;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gray-800);
+      line-height: 22px;
+    }
+
+    .m-dday {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      background: #ccfbf1;
+      color: #0f766e;
+      flex-shrink: 0;
+    }
+
+    /* ── 최신 UI 트렌드 모던 퀵링크 스포트라이트 카드 ── */
+    .modern-ql-wrap {
+      margin-top: -36px;
+      position: relative;
+      z-index: 10;
+      padding: 0 16px;
+      margin-bottom: 32px;
+    }
+
+    .modern-ql-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .modern-ql-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .modern-ql-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .modern-ql-btn {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+    }
+
+    .modern-ql-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -8px rgba(13, 148, 136, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+      border-color: var(--teal-500);
+    }
+
+    .modern-ql-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modern-ql-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .modern-ql-btn:hover .modern-ql-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .modern-ql-icon.blue {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .modern-ql-icon.amber {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .modern-ql-icon.teal {
+      background: #f0fdfa;
+      color: #0d9488;
+    }
+
+    .modern-ql-icon.orange {
+      background: #fff7ed;
+      color: #ea580c;
+    }
+
+    .modern-ql-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin: 0 0 4px 0;
+      display: block;
+    }
+
+    .modern-ql-desc {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .modern-ql-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      color: var(--gray-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .modern-ql-btn:hover .modern-ql-arrow {
+      background: var(--teal-600);
+      color: white;
+      transform: translateX(3px);
+    }
+
+    /* ── 최신 UI 트렌드: 글래스모피즘 헤더 & 네비게이션 ── */
+    header.modern-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .modern-header .header-inner {
+      height: 70px;
+    }
+
+    .modern-nav-btn {
+      padding: 8px 16px;
+      margin: 0 2px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gray-600);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modern-nav-btn:hover {
+      color: var(--teal-800);
+      background: rgba(204, 251, 241, 0.4);
+    }
+
+    .modern-nav-btn.active {
+      color: var(--teal-800);
+      background: #ccfbf1;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.12);
+    }
+
+    /* ── 최신 UI 트렌드: 메시 그라디언트 히어로 & 플로팅 글래스 위젯 ── */
+    .modern-hero {
+      background: linear-gradient(135deg, #042f2e 0%, #064e3b 35%, #0f766e 75%, #0d9488 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 56px 0 84px;
+    }
+
+    .hero-glow-circle-1 {
+      position: absolute;
+      top: -100px;
+      right: 10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hero-glow-circle-2 {
+      position: absolute;
+      bottom: -150px;
+      left: 5%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    .modern-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .modern-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #99f6e4;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulse-ring 2s infinite;
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+      }
+    }
+
+    .modern-hero h1 {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.6px;
+      background: linear-gradient(to right, #ffffff, #e6fffa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      .modern-hero h1 {
+        font-size: 40px;
+      }
+    }
+
+    .modern-hero-desc {
+      font-size: 15.5px;
+      color: rgba(204, 251, 241, 0.9);
+      max-width: 520px;
+      line-height: 1.6;
+      font-weight: 300;
+      margin: 0;
+    }
+
+    /* 플로팅 글래스 위젯 (우측 이미지/데코 영역) */
+    .hero-glass-visual {
+      display: none;
+      position: relative;
+      width: 420px;
+      height: 280px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 900px) {
+      .hero-glass-visual {
+        display: block;
+      }
+    }
+
+    .glass-panel-main {
+      position: absolute;
+      top: 30px;
+      right: 20px;
+      width: 320px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    .glass-panel-sub {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.3);
+      z-index: 3;
+      animation: float-slow 4s ease-in-out infinite;
+    }
+
+    .glass-panel-top {
+      position: absolute;
+      top: 0;
+      left: 30px;
+      background: rgba(16, 185, 129, 0.25);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    @keyframes float-slow {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ── 공지사항/자료실 게시판 스타일 ── */
+    .board-wrap {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+      padding: 32px;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .board-header-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .board-header-icon.blue {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: #2563eb;
+    }
+
+    .board-header-icon.purple {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      color: #9333ea;
+    }
+
+    .board-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .board-subtitle {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+
+    /* 검색 바 */
+    .board-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 22px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid var(--gray-200);
+      margin-bottom: 24px;
+    }
+
+    .board-search-bar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      white-space: nowrap;
+    }
+
+    .board-search-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      font-size: 13px;
+      color: var(--gray-700);
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 30px;
+    }
+
+    .board-search-input {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      font-size: 13px;
+      color: var(--gray-800);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .board-search-input:focus {
+      border-color: var(--teal-400);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08);
+    }
+
+    .board-search-input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .board-search-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .board-btn-reset {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-300);
+      background: white;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .board-btn-reset:hover {
+      background: var(--gray-50);
+    }
+
+    .board-btn-search {
+      padding: 8px 20px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+    }
+
+    .board-btn-search:hover {
+      background: linear-gradient(135deg, var(--teal-600), var(--teal-700));
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+    }
+
+    /* 목록 헤더 */
+    .board-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .board-list-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-list-title h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin: 0;
+    }
+
+    .board-list-count {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    .board-list-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-select-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      font-size: 12px;
+      color: var(--gray-600);
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 24px;
+    }
+
+    /* 게시판 테이블 */
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .board-table thead {
+      background: #f8fafc;
+    }
+
+    .board-table thead th {
+      padding: 12px 16px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-align: left;
+      border-top: 2px solid var(--gray-300);
+      border-bottom: 1px solid var(--gray-200);
+      white-space: nowrap;
+    }
+
+    .board-table thead th.center,
+    .board-table tbody td.center {
+      text-align: center;
+    }
+
+    .board-table tbody tr {
+      border-bottom: 1px solid var(--gray-100);
+      transition: background 0.15s;
+    }
+
+    .board-table tbody tr:hover {
+      background: #f8fffe;
+    }
+
+    .board-table tbody td {
+      padding: 14px 16px;
+      color: var(--gray-700);
+      vertical-align: middle;
+    }
+
+    .board-table tbody td.title-cell {
+      max-width: 400px;
+    }
+
+    .board-table tbody td.title-cell a {
+      color: var(--gray-800);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .board-table tbody td.title-cell a:hover {
+      color: var(--teal-600);
+    }
+
+    .board-table .attach-icon {
+      color: var(--gray-400);
+    }
+
+    .board-table .author-link {
+      color: var(--teal-600);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .board-table .author-link:hover {
+      text-decoration: underline;
+    }
+
+    .board-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal-500);
+      cursor: pointer;
+    }
+
+    /* 페이지네이션 */
+    .board-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 28px;
+    }
+
+    .board-page-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      color: var(--gray-600);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .board-page-btn:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+    }
+
+    .board-page-btn.active {
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+    }
+
+    .board-page-btn.nav-arrow {
+      color: var(--gray-400);
+    }
+
+    .board-page-btn.nav-arrow:hover {
+      color: var(--gray-600);
+    }
+
+    /* 파일 첨부 아이콘 */
+    .attach-clip {
+      display: inline-flex;
+      align-items: center;
+      color: var(--gray-400);
+    }
+
+    /* ── 드롭다운 네비게이션 ── */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown>.modern-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-dropdown>.modern-nav-btn .nav-arrow-icon {
+      transition: transform 0.2s;
+    }
+
+    .nav-dropdown:hover>.modern-nav-btn .nav-arrow-icon {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 180px;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.10), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(8px);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+    }
+
+    /* 마우스 호버 유지를 위한 투명 브릿지 영역 추가 */
+    .nav-dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 0;
+      right: 0;
+      height: 15px;
+      background: transparent;
+    }
+
+    .nav-dropdown:hover>.nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .nav-dropdown-menu button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      background: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-dropdown-menu button:hover {
+      background: #f0fdfa;
+      color: var(--teal-700);
+    }
+
+    .nav-dropdown-menu button svg {
+      flex-shrink: 0;
+      color: var(--teal-500);
+    }
+
+    /* FAQ 아코디언 */
+    .faq-item {
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--gray-300);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 22px;
+      border: none;
+      background: white;
+      cursor: pointer;
+      text-align: left;
+      gap: 12px;
+    }
+
+    .faq-question .q-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-600);
+      flex-shrink: 0;
+    }
+
+    .faq-question .q-text {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    .faq-question .q-arrow {
+      transition: transform 0.25s;
+      color: var(--gray-400);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-question .q-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 22px 18px 22px;
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 16px;
+    }
+
+    .faq-answer-inner .a-label {
+      font-weight: 700;
+      color: var(--teal-600);
+      margin-right: 8px;
+    }
+
+    /* ── 새로운 학교 디렉토리 레이아웃 ── */
+    .dir-top-filter {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .dir-filter-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dir-filter-col label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+
+    .dir-filter-col select,
+    .dir-filter-col input {
+      padding: 10px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--gray-800);
+      outline: none;
+      min-width: 160px;
+    }
+
+    .dir-filter-col input {
+      flex: 1;
+    }
+
+    .dir-filter-btn {
+      background: var(--slate-800);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 42px;
+      transition: background 0.2s;
+    }
+
+    .dir-filter-btn:hover {
+      background: var(--slate-900);
+    }
+
+    .dir-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .dir-list-wrap {
+      width: 280px;
+      flex-shrink: 0;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .dir-list-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .dir-list {
+      max-height: 700px;
+      overflow-y: auto;
+    }
+
+    .dir-list-item {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-100);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      transition: background 0.2s;
+    }
+
+    .dir-list-item:hover {
+      background: var(--gray-50);
+    }
+
+    .dir-list-item.active {
+      background: var(--blue-50);
+      border-left: 3px solid var(--blue-600);
+      padding-left: 17px;
+    }
+
+    .dir-list-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .dir-list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dir-list-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .dir-list-date {
+      font-size: 11px;
+      color: var(--gray-500);
+      background: var(--gray-100);
+      border-radius: 4px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .dir-list-item.active .dir-list-date {
+      background: #dbeafe;
+      color: var(--blue-600);
+    }
+
+    .dir-list-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .dir-list-badge {
+      font-size: 11px;
+      color: var(--gray-600);
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .dir-list-item.active .dir-list-badge {
+      color: var(--blue-600);
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+
+    .dir-detail-wrap {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--gray-100);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 상단 은은한 그라데이션 장식 */
+    .dir-detail-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal-400), var(--teal-600));
+    }
+
+    .dir-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .dir-detail-title-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dir-detail-year {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-600);
+      background: var(--teal-50);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+    }
+
+    .dir-detail-school {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -0.5px;
+    }
+
+    .dir-print-btn {
+      background: white;
+      border: 1px solid var(--gray-300);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .dir-print-btn:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-400);
+    }
+
+    .dir-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .dir-table th {
+      background: var(--gray-50);
+      padding: 16px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-align: center;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .dir-table td {
+      padding: 16px 14px;
+      font-size: 14px;
+      color: var(--gray-800);
+      border-bottom: 1px solid var(--gray-100);
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .dir-table td.left {
+      text-align: left;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .dir-table tbody tr {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .dir-table tbody tr:hover td {
+      background: #f8fafc;
+    }
+
+    .dir-table tbody tr.total-row:hover td {
+      background: var(--slate-900);
+    }
+
+    .dir-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 16px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    .dir-table tr.total-row td {
+      background: var(--slate-800);
+      font-weight: 800;
+      color: white;
+      border-bottom: none;
+      border-top: none;
+    }
+
+    .dir-table tr.total-row td.left {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* 카테고리 뱃지 */
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .cat-badge.core {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .cat-badge.creative {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .cat-badge.sport {
+      background: #f0fdf4;
+      color: #16a34a;
+    }
+
+    .cat-badge.free {
+      background: #f3e8ff;
+      color: #9333ea;
+    }
+
+    .dir-detail-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dir-primary-btn {
+      background: var(--teal-600);
+      border: 1px solid var(--teal-600);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+
+    .dir-primary-btn:hover {
+      background: var(--teal-700);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ── 상세 모달 ── */
+    .detail-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .detail-modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .detail-modal {
+      background: white;
+      width: 95%;
+      max-width: 1500px;
+      height: 90vh;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .detail-modal-header {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--slate-800);
+      color: white;
+    }
+
+    .detail-modal-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .detail-modal-close {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-modal-close:hover {
+      opacity: 1;
+    }
+
+    .detail-modal-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--slate-50);
+    }
+
+    .detail-modal-tabs {
+      display: flex;
+      padding: 0 32px;
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .detail-modal-tab {
+      padding: 16px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-500);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .detail-modal-tab.active {
+      color: var(--blue-600);
+      border-bottom-color: var(--blue-600);
+    }
+
+    .detail-modal-content {
+      flex: 1;
+      padding: 32px;
+      overflow: auto;
+    }
+
+    .detail-modal-table {
+      width: 100%;
+      min-width: 1200px;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--gray-300);
+    }
+
+    .detail-modal-table th,
+    .detail-modal-table td {
+      border: 1px solid var(--gray-300);
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .detail-modal-table th {
+      background: var(--gray-100);
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .detail-modal-table .bg-yellow {
+      background: #fef08a;
+    }
+
+    .detail-modal-table .col-group-header {
+      background: #f1f5f9;
+    }
+
+    .detail-modal-table td.left {
+      text-align: left;
+    }
+
+    /* ── 캘린더 UI ── */
+    .cal-view-container {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .cal-view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .cal-view-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .cal-nav-btn {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #4b5563;
+    }
+
+    .cal-nav-btn:hover {
+      background: #f9fafb;
+    }
+
+    .cal-today-btn {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      padding: 0 12px;
+      height: 28px;
+      font-size: 13px;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .cal-today-btn:hover {
+      background: #f9fafb;
+    }
+
+    .cal-register-btn {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 0 16px;
+      height: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .cal-view-header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cal-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-search-input {
+      border: none;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 4px 0;
+      font-size: 13px;
+      outline: none;
+      width: 160px;
+    }
+
+    .cal-search-input::placeholder {
+      color: #d1d5db;
+    }
+
+    .cal-search-icon {
+      color: #1e3a8a;
+      cursor: pointer;
+    }
+
+    .cal-refresh-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #d1d5db;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cal-toggle-wrap {
+      display: flex;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .cal-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      border-radius: 14px;
+    }
+
+    .cal-toggle-btn.active {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .cal-print-btn {
+      color: #1e3a8a;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid #e5e7eb;
+      border-left: 1px solid #e5e7eb;
+    }
+
+    .cal-day-header {
+      padding: 12px 0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid #e5e7eb;
+      border-right: 1px solid #e5e7eb;
+      background: #fafafa;
+      color: #374151;
+    }
+
+    .cal-day-header.sun {
+      color: #ef4444;
+    }
+
+    .cal-day-header.sat {
+      color: #3b82f6;
+    }
+
+    .cal-cell {
+      min-height: 120px;
+      border-bottom: 1px solid #e5e7eb;
+      border-right: 1px solid #e5e7eb;
+      padding: 8px;
+      background: white;
+    }
+
+    .cal-cell.prev-month {
+      background: #f9fafb;
+    }
+
+    .cal-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .cal-cell.sun .cal-date {
+      color: #ef4444;
+    }
+
+    .cal-cell.sat .cal-date {
+      color: #3b82f6;
+    }
+
+    .cal-cell.prev-month .cal-date {
+      color: #9ca3af;
+    }
+
+    .cal-cell.prev-month.sun .cal-date {
+      color: #fca5a5;
+    }
+
+    .cal-cell.prev-month.sat .cal-date {
+      color: #93c5fd;
+    }
+
+    /* ── 캘린더 연속 블록 (Connected Events) ── */
+    .cal-event {
+      font-size: 11px;
+      padding: 2px 8px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+    }
+
+    .cal-event.start {
+      margin-left: 0;
+      margin-right: -9px;
+      border-radius: 4px 0 0 4px;
+      z-index: 1;
+    }
+
+    .cal-event.mid {
+      margin-left: -9px;
+      margin-right: -9px;
+      color: transparent !important;
+      border-radius: 0;
+      z-index: 1;
+    }
+
+    .cal-event.mid-text {
+      margin-left: -9px;
+      margin-right: -9px;
+      border-radius: 0;
+      z-index: 1;
+    }
+
+    .cal-event.end {
+      margin-left: -9px;
+      margin-right: 0;
+      border-radius: 0 4px 4px 0;
+      z-index: 1;
+    }
+
+    .event-blue {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .event-blue-dark {
+      background: #0284c7;
+      color: white;
+      font-weight: bold;
+    }
+
+    .event-yellow {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .event-yellow-dark {
+      background: #ca8a04;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════
+     역할 전환 바 (데모용)
+════════════════════════════════════════ -->
+  <div class="role-bar">
+    <div class="role-bar-buttons">
+      <button class="role-btn active-student" onclick="location.href='student.html'">✔ 로그인 전</button>
+      <button class="role-btn" onclick="location.href='teacher.html'">로그인 후(학교담당자)</button>
+      <button class="role-btn" onclick="location.href='admin.html'">시스템 관리자</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+     헤더
+════════════════════════════════════════ -->
+  <header class="modern-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="student.html" class="logo">
+          <!-- 모던 입체감 건물 아이콘 -->
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="15" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            <line x1="12" y1="12" x2="12" y2="12.01" />
+          </svg>
+          <div>
+            <div class="logo-text-sub">강원특별자치도교육청</div>
+            <div class="logo-text-main">교육과정 편제 점검시스템</div>
+          </div>
+        </a>
+
+        <!-- 채널 선택 (슬라이딩 토글 스위치) -->
+        <div class="ch-switch" id="ch-switch" style="box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+          <div class="ch-indicator" id="ch-indicator" style="box-shadow: 0 2px 6px rgba(0,0,0,0.08);"></div>
+          <button class="ch-btn active" id="ch-middle" onclick="switchChannel('middle')">중학교</button>
+          <button class="ch-btn" id="ch-high" data-coming onclick="switchChannel('high')">고등학교</button>
+        </div>
+
+        <!-- 네비게이션: 메인메뉴 (드롭다운 2Depth) -->
+        <nav class="header-nav">
+          <button class="modern-nav-btn active" id="nav-home" onclick="showTab('home')">Home</button>
+          <button class="modern-nav-btn " id="nav-curriculum" onclick="showTab('schools')">학교별 교육과정 편제</button>
+
+          <div class="nav-dropdown">
+            <button class="modern-nav-btn" id="nav-notice-group">알림마당
+              <svg class="nav-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu">
+              <button onclick="showTab('notices')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                공지사항
+              </button>
+              <button onclick="showTab('archive')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                자료실
+              </button>
+              <button onclick="showTab('schedule')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                주요 일정
+              </button>
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <button class="modern-nav-btn" id="nav-community">소통마당
+              <svg class="nav-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu">
+              <button onclick="showTab('faq')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                FAQ
+              </button>
+              <button onclick="showTab('qna')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                묻고 답하기
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- 헤더 우측 -->
+      <div class="header-right">
+        <!-- 로그인 버튼 -->
+        <button class="login-btn" onclick="location.href='teacher.html'"
+          style="box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          로그인
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+     히어로 배너 (최신 UI 트렌드: Dynamic Mesh Gradient & Floating Glass Widgets)
+════════════════════════════════════════ -->
+  <div class="modern-hero">
+    <div class="hero-glow-circle-1"></div>
+    <div class="hero-glow-circle-2"></div>
+    <div class="modern-hero-inner">
+      <div class="hero-content">
+        <div class="modern-hero-badge">
+          <span class="pulse-dot"></span>
+          <span>2022 개정 교육과정 반영</span>
+        </div>
+        <h1>강원특별자치도<br>중학교 교육과정 편제 점검시스템</h1>
+        <p class="modern-hero-desc">중학교 교육과정 편성·운영 지침 실시간 확인, 학교별 편제 스마트 조회 및 오류 없는 안전한 편성표 검증·제출을 지원합니다.</p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+     퀵 링크 (최신 UI 트렌드: Spotlight Action Cards)
+════════════════════════════════════════ -->
+  <div class="modern-ql-wrap">
+    <div class="modern-ql-grid">
+      <!-- 퀵메뉴 1: 교육과정 편성운영 가이드 -->
+      <button class="modern-ql-btn" onclick="showToast('교육과정 편성·운영 가이드 뷰어를 불러오는 중입니다.')">
+        <div class="modern-ql-left">
+          <div class="modern-ql-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="modern-ql-title">교육과정 편성·운영 지침</span>
+            <p class="modern-ql-desc">편성·운영의 기준 및 유의사항 등 안내</p>
+          </div>
+        </div>
+        <div class="modern-ql-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </div>
+      </button>
+      <!-- 퀵메뉴 2: 우수 편성 사례 -->
+      <button class="modern-ql-btn" onclick="showToast('도내 우수 교육과정 편성 사례 모음을 조회합니다.')">
+        <div class="modern-ql-left">
+          <div class="modern-ql-icon amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="7" />
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            </svg>
+          </div>
+          <div>
+            <span class="modern-ql-title">우수 편성 사례</span>
+            <p class="modern-ql-desc">도내 중학교의 우수 교육과정 편성 사례 모음</p>
+          </div>
+        </div>
+        <div class="modern-ql-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </div>
+      </button>
+      <!-- 퀵메뉴 3: 자주 묻는 질문(FAQ) -->
+      <button class="modern-ql-btn" onclick="showToast('자주 묻는 질문(FAQ) 페이지를 불러오는 중입니다.')">
+        <div class="modern-ql-left">
+          <div class="modern-ql-icon teal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <span class="modern-ql-title">자주 묻는 질문(FAQ)</span>
+            <p class="modern-ql-desc">편제 점검 관련 자주 묻는 질문 모음</p>
+          </div>
+        </div>
+        <div class="modern-ql-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </div>
+      </button>
+      <!-- 퀵메뉴 4: 시스템 매뉴얼 -->
+      <button class="modern-ql-btn" onclick="showToast('시스템 매뉴얼을 불러오는 중입니다.')">
+        <div class="modern-ql-left">
+          <div class="modern-ql-icon orange">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <div>
+            <span class="modern-ql-title">시스템 매뉴얼</span>
+            <p class="modern-ql-desc">시스템 사용 방법 및 기능 안내</p>
+          </div>
+        </div>
+        <div class="modern-ql-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+     메인 컨텐츠
+════════════════════════════════════════ -->
+  <main>
+    <div class="page-wrap">
+
+      <!-- ── 홈 탭 ── -->
+      <div id="tab-home" class="tab-content active">
+        <div class="modern-grid">
+
+          <!-- 1. 공지사항 카드 -->
+          <div class="m-card">
+            <div class="m-card-header">
+              <div class="m-card-title-wrap">
+                <div class="m-icon-box blue">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <h2 class="m-card-title">공지사항</h2>
+              </div>
+              <button class="m-more-btn" onclick="showTab('notices')">
+                더보기
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <ul class="m-list">
+              <li>
+                <a href="javascript:showToast('공지사항 상세 내용이 표시됩니다.')" class="m-item">
+                  <div class="m-item-left">
+                    <span class="m-badge imp">공지</span>
+                    <span class="m-title">2026학년도 중학교 교육과정 편성 유의사항</span>
+                  </div>
+                  <span class="m-date">07.01</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('공지사항 상세 내용이 표시됩니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">자유학기제 연계 편성 시스템 기능 업데이트 안내</span>
+                  </div>
+                  <span class="m-date">06.28</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('공지사항 상세 내용이 표시됩니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">시스템 정기 점검 안내 (7/10 00:00 ~ 06:00)</span>
+                  </div>
+                  <span class="m-date">06.25</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('공지사항 상세 내용이 표시됩니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">2022 개정 교육과정 교사 연수 자료집 등록 안내</span>
+                  </div>
+                  <span class="m-date">06.20</span>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('공지사항 상세 내용이 표시됩니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">편제 검증 가이드 및 자가체크리스트 업로드</span>
+                  </div>
+                  <span class="m-date">06.18</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2. 자료실 카드 -->
+          <div class="m-card">
+            <div class="m-card-header">
+              <div class="m-card-title-wrap">
+                <div class="m-icon-box purple">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <path d="M12 18v-6" />
+                    <path d="m9 15 3 3 3-3" />
+                  </svg>
+                </div>
+                <h2 class="m-card-title">자료실</h2>
+              </div>
+              <button class="m-more-btn" onclick="showTab('archive')">
+                더보기
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <ul class="m-list">
+              <li>
+                <a href="javascript:showToast('파일 다운로드를 시작합니다.')" class="m-item">
+                  <div class="m-item-left">
+                    <span class="m-badge imp3">매뉴얼</span>
+                    <span class="m-title">2026 중학교 편제 점검시스템 사용 매뉴얼 v1.2</span>
+                  </div>
+                  <svg class="file-dl-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('파일 다운로드를 시작합니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">중학교 학교지정 과목 편성 공통 서식</span>
+                  </div>
+                  <svg class="file-dl-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('파일 다운로드를 시작합니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">도내 중학교 자유학기제 운영 현황 통계 양식</span>
+                  </div>
+                  <svg class="file-dl-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('파일 다운로드를 시작합니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">2022 개정 교육과정 총론 중학교 요약집</span>
+                  </div>
+                  <svg class="file-dl-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="javascript:showToast('파일 다운로드를 시작합니다.')" class="m-item">
+                  <div class="m-item-left">
+
+                    <span class="m-title">학교별 우수 편제 설계 예시 모음 파일</span>
+                  </div>
+                  <svg class="file-dl-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. 주요 일정 카드 -->
+          <div class="m-card">
+            <div class="m-card-header">
+              <div class="m-card-title-wrap">
+                <div class="m-icon-box teal">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </div>
+                <h2 class="m-card-title">주요 일정</h2>
+              </div>
+              <button class="m-more-btn" onclick="showToast('교육과정 편제 관련 일정을 조회합니다.')">
+                더보기
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <ul class="m-list">
+              <li>
+                <div class="m-item">
+                  <div class="m-item-left">
+                    <div class="cal-cube">
+                      <span class="cal-month">JUL</span>
+                      <span class="cal-day">15</span>
+                    </div>
+                    <span class="m-title">2026 1학기 편성표 1차 제출 마감</span>
+                  </div>
+                  <span class="m-dday">D-14</span>
+                </div>
+              </li>
+              <li>
+                <div class="m-item">
+                  <div class="m-item-left">
+                    <div class="cal-cube">
+                      <span class="cal-month">JUL</span>
+                      <span class="cal-day">21</span>
+                    </div>
+                    <span class="m-title">교육지원청 1차 대조 점검 및 컨설팅</span>
+                  </div>
+                  <span class="m-dday">D-20</span>
+                </div>
+              </li>
+              <li>
+                <div class="m-item">
+                  <div class="m-item-left">
+                    <div class="cal-cube" style="border-color:#e2e8f0;">
+                      <span class="cal-month" style="background:#64748b;">AUG</span>
+                      <span class="cal-day">15</span>
+                    </div>
+                    <span class="m-title">최종 편성표 NEIS 등록 마감</span>
+                  </div>
+                  <span class="m-dday" style="background:#f1f5f9;color:#475569;">D-45</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── 공지사항 탭 ── -->
+      <div id="tab-notices" class="tab-content">
+        <div class="board-wrap">
+          <!-- 헤더 -->
+          <div class="board-header">
+            <div class="board-header-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">공지사항</h2>
+              <p class="board-subtitle">교육과정 편제 점검시스템 공지사항 게시판</p>
+            </div>
+          </div>
+
+          <!-- 목록 뷰 -->
+          <div id="notice-list-view">
+            <!-- 검색 바 -->
+            <div class="board-search-bar">
+              <label>검색어</label>
+              <select class="board-search-select">
+                <option>전체</option>
+                <option>제목</option>
+                <option>내용</option>
+                <option>제목+내용</option>
+              </select>
+              <input type="text" class="board-search-input" placeholder="검색어를 입력해주세요." />
+              <div class="board-search-btns">
+                <button class="board-btn-reset"
+                  onclick="this.closest('.board-search-bar').querySelector('input').value=''">초기화</button>
+                <button class="board-btn-search" onclick="showToast('검색 결과를 조회합니다.')">검색</button>
+              </div>
+            </div>
+
+            <!-- 목록 헤더 -->
+            <div class="board-list-header">
+              <div class="board-list-title">
+                <h3>목록</h3>
+                <span class="board-list-count">총 5건</span>
+              </div>
+              <div class="board-list-actions">
+                <select class="board-select-sm">
+                  <option>10개씩</option>
+                  <option>20개씩</option>
+                  <option>50개씩</option>
+                  <option>100개씩</option>
+                </select>
+
+              </div>
+            </div>
+
+            <!-- 게시판 테이블 -->
+            <table class="board-table">
+              <thead>
+                <tr>
+
+                  <th class="center" style="width:60px;">No.</th>
+                  <th class="center" style="cursor: pointer;" onclick="toggleSort(this)">제목 <span class="sort-icon"
+                      style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                  <th class="center" style="width:70px;">첨부파일</th>
+                  <th class="center" style="width:110px; cursor: pointer;" onclick="toggleSort(this)">등록일 <span
+                      class="sort-icon" style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                  <th class="center" style="width:100px;">등록자</th>
+                  <th class="center" style="width:70px; cursor: pointer;" onclick="toggleSort(this)">조회수 <span
+                      class="sort-icon" style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr onclick="showNoticeDetail(5)" style="cursor:pointer;">
+
+                  <td class="center">5</td>
+                  <td class="title-cell"><a href="javascript:void(0)"><span class="m-badge imp">공지</span> 2026학년도 중학교 교육과정 편성 유의사항</a></td>
+                  <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                        height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                      </svg></span></td>
+                  <td class="center">2026-07-01</td>
+                  <td class="center">관리자</td>
+                  <td class="center">287</td>
+                </tr>
+                <tr onclick="showNoticeDetail(4)" style="cursor:pointer;">
+
+                  <td class="center">4</td>
+                  <td class="title-cell"><a href="javascript:void(0)">창의적 체험활동 편성 기준 개정 안내</a></td>
+                  <td class="center"></td>
+                  <td class="center">2026-06-28</td>
+                  <td class="center">관리자</td>
+                  <td class="center">195</td>
+                </tr>
+                <tr onclick="showNoticeDetail(3)" style="cursor:pointer;">
+
+                  <td class="center">3</td>
+                  <td class="title-cell"><a href="javascript:void(0)">자유학기 편성표 작성 시 유의사항</a></td>
+                  <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                        height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                          d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                      </svg></span></td>
+                  <td class="center">2025-11-03</td>
+                  <td class="center">관리자</td>
+                  <td class="center">123</td>
+                </tr>
+                <tr onclick="showNoticeDetail(2)" style="cursor:pointer;">
+
+                  <td class="center">2</td>
+                  <td class="title-cell"><a href="javascript:void(0)">시스템 작업 안내</a></td>
+                  <td class="center"></td>
+                  <td class="center">2023-02-13</td>
+                  <td class="center">관리자</td>
+                  <td class="center">125</td>
+                </tr>
+                <tr onclick="showNoticeDetail(1)" style="cursor:pointer;">
+
+                  <td class="center">1</td>
+                  <td class="title-cell"><a href="javascript:void(0)">교육과정 편제 점검시스템 개편 안내</a></td>
+                  <td class="center"></td>
+                  <td class="center">2022-11-18</td>
+                  <td class="center">관리자</td>
+                  <td class="center">365</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- 페이지네이션 -->
+            <div class="board-pagination">
+              <button class="board-page-btn nav-arrow" onclick="showToast('이전 페이지가 없습니다.','error')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button class="board-page-btn active">1</button>
+              <button class="board-page-btn nav-arrow" onclick="showToast('다음 페이지가 없습니다.','error')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 상세보기 뷰 -->
+          <div id="notice-detail-view" style="display:none;">
+            <div style="border-top:2px solid var(--gray-800);">
+              <!-- 제목 바 -->
+              <div style="background:#f8fafc; padding:18px 20px; border-bottom:1px solid var(--gray-200);">
+                <div id="notice-detail-title" style="font-size:16px; font-weight:700; color:var(--gray-900);"></div>
+              </div>
+              <!-- 메타 정보 -->
+              <div style="display:flex; gap:28px; padding:14px 20px; border-bottom:1px solid var(--gray-200); font-size:13px; color:var(--gray-500);">
+                <span>등록자&nbsp;<b id="notice-detail-author" style="color:var(--gray-800); font-weight:700;"></b></span>
+                <span>등록일&nbsp;<b id="notice-detail-date" style="color:var(--gray-800); font-weight:700;"></b></span>
+                <span>조회수&nbsp;<b id="notice-detail-views" style="color:var(--gray-800); font-weight:700;"></b></span>
+              </div>
+              <!-- 본문 -->
+              <div id="notice-detail-content" style="padding:36px 24px; min-height:200px; font-size:14px; color:var(--gray-700); line-height:1.9;"></div>
+              <div id="notice-detail-attach" style="padding:0 24px 24px;"></div>
+            </div>
+
+            <!-- 다음 글 / 이전 글 -->
+            <div style="border-top:1px solid var(--gray-200);">
+              <div style="display:flex; align-items:center; padding:14px 20px; border-bottom:1px solid var(--gray-200); font-size:13px;">
+                <span style="width:70px; font-weight:700; color:var(--gray-600); flex-shrink:0;">다음 글</span>
+                <span id="notice-detail-next" style="color:var(--gray-400);"></span>
+              </div>
+              <div style="display:flex; align-items:center; padding:14px 20px; border-bottom:1px solid var(--gray-200); font-size:13px;">
+                <span style="width:70px; font-weight:700; color:var(--gray-600); flex-shrink:0;">이전 글</span>
+                <span id="notice-detail-prev" style="color:var(--gray-400);"></span>
+              </div>
+            </div>
+
+            <!-- 하단 버튼 -->
+            <div style="display:flex; justify-content:flex-start; margin-top:20px;">
+              <button class="board-btn-reset" style="padding:10px 26px;" onclick="showNoticeList()">목록</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 자료실 탭 ── -->
+      <div id="tab-archive" class="tab-content">
+        <div class="board-wrap">
+          <!-- 헤더 -->
+          <div class="board-header">
+            <div class="board-header-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="m9 15 3 3 3-3" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">자료실</h2>
+              <p class="board-subtitle">양식 및 법정 지침서, 매뉴얼 다운로드</p>
+            </div>
+          </div>
+
+          <!-- 검색 바 -->
+          <div class="board-search-bar">
+            <label>검색어</label>
+            <select class="board-search-select">
+              <option>제목</option>
+              <option>내용</option>
+              <option>제목+내용</option>
+              <option>등록자</option>
+            </select>
+            <input type="text" class="board-search-input" placeholder="검색어를 입력해주세요." />
+            <div class="board-search-btns">
+              <button class="board-btn-reset"
+                onclick="this.closest('.board-search-bar').querySelector('input').value=''">초기화</button>
+              <button class="board-btn-search" onclick="showToast('검색 결과를 조회합니다.')">검색</button>
+            </div>
+          </div>
+
+          <!-- 목록 헤더 -->
+          <div class="board-list-header">
+            <div class="board-list-title">
+              <h3>목록</h3>
+              <span class="board-list-count">총 5건</span>
+            </div>
+            <div class="board-list-actions">
+              <select class="board-select-sm">
+                <option>20개씩</option>
+                <option>50개씩</option>
+                <option>100개씩</option>
+              </select>
+
+            </div>
+          </div>
+
+          <!-- 게시판 테이블 -->
+          <table class="board-table">
+            <thead>
+              <tr>
+
+                <th class="center" style="width:60px;">No.</th>
+                <th class="center" style="cursor: pointer;" onclick="toggleSort(this)">제목 <span class="sort-icon"
+                    style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                <th class="center" style="width:70px;">첨부파일</th>
+                <th class="center" style="width:110px; cursor: pointer;" onclick="toggleSort(this)">등록일 <span
+                    class="sort-icon" style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                <th class="center" style="width:100px;">등록자</th>
+                <th class="center" style="width:70px; cursor: pointer;" onclick="toggleSort(this)">조회수 <span
+                    class="sort-icon" style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+
+                <td class="center">5</td>
+
+                <td class="title-cell"><span class="m-badge imp">지침</span> 2026학년도 강원특별자치도 중학교 교육과정 편성·운영 지침</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-07-01</td>
+                <td class="center">관리자</td>
+                <td class="center">412</td>
+              </tr>
+              <tr>
+
+                <td class="center">4</td>
+                <td class="title-cell"><span class="m-badge imp2">사례</span> 우수 교과과정 편성 사례</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-06-25</td>
+                <td class="center">관리자</td>
+                <td class="center">289</t>
+              </tr>
+              <tr>
+
+                <td class="center">3</td>
+                <td class="title-cell">도내 중학교 자유학기제 운영 현황 통계 양식</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-06-20</td>
+                <td class="center">관리자</td>
+                <td class="center">156</td>
+              </tr>
+              <tr>
+
+                <td class="center">2</td>
+                <td class="title-cell">2022 개정 교육과정 총론 중학교 요약집</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-06-15</td>
+                <td class="center">관리자</td>
+                <td class="center">203</td>
+              </tr>
+              <tr>
+
+                <td class="center">1</td>
+                <td class="title-cell"><span class="m-badge imp3">매뉴얼</span> 중학교 교육과정 편제 점검시스템 매뉴얼</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-06-10</td>
+                <td class="center">관리자</td>
+                <td class="center">178</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 페이지네이션 -->
+          <div class="board-pagination">
+            <button class="board-page-btn nav-arrow" onclick="showToast('이전 페이지가 없습니다.','error')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button class="board-page-btn active">1</button>
+            <button class="board-page-btn nav-arrow" onclick="showToast('다음 페이지가 없습니다.','error')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 우수 편성 사례 탭 ── -->
+      <div id="tab-bestcase" class="tab-content">
+        <div class="board-wrap">
+          <div class="board-header">
+            <div class="board-header-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);color:#d97706;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7" />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">우수 편성 사례</h2>
+              <p class="board-subtitle">도내 중학교의 우수 교육과정 편성 사례 모음</p>
+            </div>
+          </div>
+          <div class="board-search-bar">
+            <label>검색어</label>
+            <select class="board-search-select">
+              <option>제목</option>
+              <option>내용</option>
+              <option>학교명</option>
+            </select>
+            <input type="text" class="board-search-input" placeholder="검색어를 입력해주세요." />
+            <div class="board-search-btns">
+              <button class="board-btn-reset"
+                onclick="this.closest('.board-search-bar').querySelector('input').value=''">초기화</button>
+              <button class="board-btn-search" onclick="showToast('검색 결과를 조회합니다.')">검색</button>
+            </div>
+          </div>
+          <div class="board-list-header">
+            <div class="board-list-title">
+              <h3>목록</h3><span class="board-list-count">총 3건</span>
+            </div>
+            <div class="board-list-actions">
+              <select class="board-select-sm">
+                <option>20개씩</option>
+                <option>50개씩</option>
+              </select>
+              <select class="board-select-sm">
+                <option>등록일순</option>
+                <option>조회수순</option>
+              </select>
+            </div>
+          </div>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th class="center" style="width:44px;"><input type="checkbox" class="board-check" /></th>
+                <th class="center" style="width:60px;">No.</th>
+                <th>제목</th>
+                <th class="center" style="width:70px;">첨부파일</th>
+                <th class="center" style="width:110px;">등록일</th>
+                <th class="center" style="width:100px;">학교명</th>
+                <th class="center" style="width:70px;">조회수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">3</td>
+                <td class="title-cell"><span class="m-badge imp">우수</span> 2026학년도 자유학기제 연계 창의융합 편제 운영 사례</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-06-20</td>
+                <td class="center">춘천중학교</td>
+                <td class="center">312</td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">2</td>
+                <td class="title-cell">강릉중 교과 통합 교육과정 편성 우수 사례</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-05-15</td>
+                <td class="center">강릉중학교</td>
+                <td class="center">245</td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">1</td>
+                <td class="title-cell">원주중 학교스포츠클럽 연계 창체 편성 사례</td>
+                <td class="center"><span class="attach-clip"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+                      height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg></span></td>
+                <td class="center">2026-04-10</td>
+                <td class="center">원주중학교</td>
+                <td class="center">198</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="board-pagination">
+            <button class="board-page-btn nav-arrow" onclick="showToast('이전 페이지가 없습니다.','error')"><svg
+                xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6" />
+              </svg></button>
+            <button class="board-page-btn active">1</button>
+            <button class="board-page-btn nav-arrow" onclick="showToast('다음 페이지가 없습니다.','error')"><svg
+                xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 일정 탭 ── -->
+      <div id="tab-schedule" class="tab-content">
+        <div class="board-wrap">
+          <div class="board-header">
+            <div class="board-header-icon" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#16a34a;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">주요 일정</h2>
+              <p class="board-subtitle">편제 제출·점검·승인 관련 일정 안내</p>
+            </div>
+          </div>
+          <div class="cal-view-container">
+            <div class="cal-view-header">
+              <div class="cal-view-header-left">
+                <h3 class="cal-title">2026년 7월</h3>
+                <button class="cal-nav-btn">◀</button>
+                <button class="cal-nav-btn">▶</button>
+                <button class="cal-today-btn">이번달</button>
+
+              </div>
+              <div class="cal-view-header-right">
+                <div class="cal-search-wrap">
+                  <input type="text" class="cal-search-input" placeholder="검색어를 입력해주세요." />
+                  <svg class="cal-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <button class="cal-refresh-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+                <div class="cal-toggle-wrap">
+                  <button class="cal-toggle-btn" onclick="toggleScheduleView('calendar', this)">달력</button>
+                  <button class="cal-toggle-btn active" onclick="toggleScheduleView('list', this)">목록</button>
+                </div>
+                <button class="cal-print-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="cal-grid-view" class="cal-grid" style="display: none;">
+              <div class="cal-day-header sun">일</div>
+              <div class="cal-day-header">월</div>
+              <div class="cal-day-header">화</div>
+              <div class="cal-day-header">수</div>
+              <div class="cal-day-header">목</div>
+              <div class="cal-day-header">금</div>
+              <div class="cal-day-header sat">토</div>
+
+              <div class="cal-cell prev-month sun">
+                <div class="cal-date">28일</div>
+              </div>
+              <div class="cal-cell prev-month">
+                <div class="cal-date">29일</div>
+              </div>
+              <div class="cal-cell prev-month">
+                <div class="cal-date">30일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">1일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">2일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">3일</div>
+              </div>
+              <div class="cal-cell sat">
+                <div class="cal-date">4일</div>
+              </div>
+
+              <div class="cal-cell sun">
+                <div class="cal-date">5일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">6일</div>
+                <div class="cal-event event-blue start">1학기 편성표 1차 제출</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">7일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">8일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">9일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">10일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+              <div class="cal-cell sat">
+                <div class="cal-date">11일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+
+              <div class="cal-cell sun">
+                <div class="cal-date">12일</div>
+                <div class="cal-event event-blue mid-text">1학기 편성표 1차 제출</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">13일</div>
+                <div class="cal-event event-blue mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">14일</div>
+                <div class="cal-event event-blue mid">-</div>
+                <div class="cal-event event-yellow start">1차 점검/컨설팅</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">15일</div>
+                <div class="cal-event event-blue-dark end">[마감] 편성표 1차 제출</div>
+                <div class="cal-event event-yellow mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">16일</div>
+                <div class="cal-event event-yellow mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">17일</div>
+                <div class="cal-event event-yellow mid">-</div>
+              </div>
+              <div class="cal-cell sat">
+                <div class="cal-date">18일</div>
+                <div class="cal-event event-yellow mid">-</div>
+              </div>
+
+              <div class="cal-cell sun">
+                <div class="cal-date">19일</div>
+                <div class="cal-event event-yellow mid-text">1차 점검/컨설팅</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">20일</div>
+                <div class="cal-event event-yellow mid">-</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">21일</div>
+                <div class="cal-event event-yellow-dark end">[종료] 1차 점검/컨설팅</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">22일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">23일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">24일</div>
+              </div>
+              <div class="cal-cell sat">
+                <div class="cal-date">25일</div>
+              </div>
+
+              <div class="cal-cell sun">
+                <div class="cal-date">26일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">27일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">28일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">29일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">30일</div>
+              </div>
+              <div class="cal-cell">
+                <div class="cal-date">31일</div>
+              </div>
+              <div class="cal-cell prev-month sat">
+                <div class="cal-date">1일</div>
+                <div class="cal-event start" style="background:#dcfce7; color:#166534; cursor:pointer;"
+                  onclick="openScheduleModal()">NEIS 등록 시작</div>
+              </div>
+            </div>
+
+            <!-- 목록 뷰 -->
+            <div id="cal-list-view" style="display: block;">
+              <table class="board-table" style="border-top: none;">
+                <thead>
+                  <tr>
+                    <th class="center" style="width:60px;">No.</th>
+                    <th class="center" style="cursor: pointer;" onclick="toggleSort(this)">일정명 <span class="sort-icon"
+                        style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                    <th class="center" style="cursor: pointer;" onclick="toggleSort(this)">일자 <span class="sort-icon"
+                        style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+                    <th class="center" style="cursor: pointer;" onclick="toggleSort(this)">상태 <span class="sort-icon"
+                        style="color: #94a3b8; font-size: 10px; margin-left: 2px;">⇅</span></th>
+
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="center">5</td>
+                    <td class="title-cell">2026 1학기 편성표 1차 제출 마감</td>
+                    <td class="center">2026-07-06 ~ 2026-07-15</td>
+                    <td class="center"><span class="m-dday">D-14</span></td>
+
+                  </tr>
+                  <tr>
+                    <td class="center">4</td>
+                    <td class="title-cell">교육지원청 1차 대조 점검 및 컨설팅</td>
+                    <td class="center">2026-07-14 ~ 2026-07-21</td>
+                    <td class="center"><span class="m-dday">D-20</span></td>
+
+                  </tr>
+                  <tr onclick="openScheduleModal()" style="cursor:pointer;" class="hover-row">
+                    <td class="center">3</td>
+                    <td class="title-cell">최종 편성표 교육정보시스템(NEIS) 등록 마감</td>
+                    <td class="center">2026-08-01 ~ 2026-08-15</td>
+                    <td class="center"><span class="m-dday" style="background:#f1f5f9;color:#475569;">D-45</span></td>
+
+                  </tr>
+                  <tr>
+                    <td class="center">2</td>
+                    <td class="title-cell">2026학년도 교육과정 편성·운영 지침 설명회</td>
+                    <td class="center">2026-06-10</td>
+                    <td class="center"><span class="m-dday" style="background:#f1f5f9;color:#475569;">완료</span></td>
+
+                  </tr>
+                  <tr>
+                    <td class="center">1</td>
+                    <td class="title-cell">편제 점검시스템 사용자 교육</td>
+                    <td class="center">2026-05-13 ~ 2026-05-20</td>
+                    <td class="center"><span class="m-dday" style="background:#f1f5f9;color:#475569;">완료</span></td>
+
+                  </tr>
+                </tbody>
+              </table>
+              <div class="board-pagination" style="padding: 20px 0;">
+                <button class="board-page-btn nav-arrow" onclick="showToast('이전 페이지가 없습니다.','error')">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button class="board-page-btn active">1</button>
+                <button class="board-page-btn nav-arrow" onclick="showToast('다음 페이지가 없습니다.','error')">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FAQ 탭 ── -->
+      <div id="tab-faq" class="tab-content">
+        <div class="board-wrap">
+          <div class="board-header">
+            <div class="board-header-icon" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1);color:#0d9488;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">자주 묻는 질문 (FAQ)</h2>
+              <p class="board-subtitle">편제 점검 시스템 이용 관련 자주 묻는 질문 모음</p>
+            </div>
+          </div>
+          <div class="board-search-bar">
+            <label>검색어</label>
+            <input type="text" class="board-search-input" placeholder="질문 검색 (예: 편제, 시수, 제출)" style="flex:1;" />
+            <div class="board-search-btns">
+              <button class="board-btn-search" onclick="showToast('검색 결과를 조회합니다.')">검색</button>
+            </div>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">
+                <span class="q-label">Q</span>
+                <span class="q-text">편제 점검시스템에 처음 접속하는 방법은?</span>
+                <svg class="q-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner"><span class="a-label">A</span>교사 계정은 NEIS 교직원 인증을 통해 로그인할 수 있습니다. 최초 접속 시
+                  소속학교 확인 후 바로 편제 작성 화면으로 이동됩니다.</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">
+                <span class="q-label">Q</span>
+                <span class="q-text">법정 필수 이수 시수 미달 오류가 발생하면 어떻게 하나요?</span>
+                <svg class="q-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner"><span class="a-label">A</span>학교스포츠클럽, 자유학기 활동 시수 등이 정확히 입력되었는지 확인해 주세요.
+                  자동 검증 식에 오류가 있다면 콜센터(033-258-5400)로 문의 바랍니다.</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">
+                <span class="q-label">Q</span>
+                <span class="q-text">편성표 제출 후 수정이 가능한가요?</span>
+                <svg class="q-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner"><span class="a-label">A</span>제출 완료 후에는 교육지원청 담당 장학사에게 반려 요청을 하셔야 합니다. 반려
+                  처리 후 재작성·재제출이 가능합니다.</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">
+                <span class="q-label">Q</span>
+                <span class="q-text">자유학기제 편성 시 주의할 점은 무엇인가요?</span>
+                <svg class="q-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner"><span class="a-label">A</span>자유학기 활동은 170시간 이상 편성해야 하며,
+                  주제선택·예술체육·동아리·진로탐색 4개 영역을 모두 포함해야 합니다. 시스템에서 자동 검증됩니다.</div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">
+                <span class="q-label">Q</span>
+                <span class="q-text">고등학교 편제 점검도 가능한가요?</span>
+                <svg class="q-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner"><span class="a-label">A</span>현재 시스템은 중학교 전용으로 운영되고 있으며, 고등학교 편제 점검 기능은 준비
+                  중입니다. 추후 업데이트 시 공지사항을 통해 안내드리겠습니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 묻고 답하기 탭 ── -->
+      <div id="tab-qna" class="tab-content">
+        <div class="board-wrap">
+          <div class="board-header">
+            <div class="board-header-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="board-title">묻고 답하기</h2>
+              <p class="board-subtitle">교육과정 편제 관련 질문을 남겨주세요</p>
+            </div>
+          </div>
+          <div class="board-search-bar">
+            <label>검색어</label>
+            <select class="board-search-select">
+              <option>제목</option>
+              <option>내용</option>
+              <option>제목+내용</option>
+            </select>
+            <input type="text" class="board-search-input" placeholder="검색어를 입력해주세요." />
+            <div class="board-search-btns">
+              <button class="board-btn-reset"
+                onclick="this.closest('.board-search-bar').querySelector('input').value=''">초기화</button>
+              <button class="board-btn-search" onclick="showToast('검색 결과를 조회합니다.')">검색</button>
+            </div>
+          </div>
+          <div class="board-list-header">
+            <div class="board-list-title">
+              <h3>목록</h3><span class="board-list-count">총 3건</span>
+            </div>
+            <div class="board-list-actions">
+              <select class="board-select-sm">
+                <option>20개씩</option>
+                <option>50개씩</option>
+              </select>
+              <select class="board-select-sm">
+                <option>등록일순</option>
+                <option>조회수순</option>
+              </select>
+            </div>
+          </div>
+          <table class="board-table">
+            <thead>
+              <tr>
+                <th class="center" style="width:44px;"><input type="checkbox" class="board-check" /></th>
+                <th class="center" style="width:60px;">No.</th>
+                <th>제목</th>
+                <th class="center" style="width:80px;">답변상태</th>
+                <th class="center" style="width:110px;">등록일</th>
+                <th class="center" style="width:100px;">작성자</th>
+                <th class="center" style="width:70px;">조회수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">3</td>
+                <td class="title-cell">창의적 체험활동 시수 입력 관련 문의드립니다.</td>
+                <td class="center"><span class="status-badge approved">답변완료</span></td>
+                <td class="center">2026-06-30</td>
+                <td class="center">김교사</td>
+                <td class="center">45</td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">2</td>
+                <td class="title-cell">자유학기 활동 170시간 산정 기준이 궁금합니다.</td>
+                <td class="center"><span class="status-badge approved">답변완료</span></td>
+                <td class="center">2026-06-25</td>
+                <td class="center">이교사</td>
+                <td class="center">67</td>
+              </tr>
+              <tr>
+                <td class="center"><input type="checkbox" class="board-check" /></td>
+                <td class="center">1</td>
+                <td class="title-cell">편성표 제출 후 반려 요청 방법을 알고 싶습니다.</td>
+                <td class="center"><span class="status-badge review">대기중</span></td>
+                <td class="center">2026-06-20</td>
+                <td class="center">박교사</td>
+                <td class="center">38</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="board-pagination">
+            <button class="board-page-btn nav-arrow" onclick="showToast('이전 페이지가 없습니다.','error')"><svg
+                xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6" />
+              </svg></button>
+            <button class="board-page-btn active">1</button>
+            <button class="board-page-btn nav-arrow" onclick="showToast('다음 페이지가 없습니다.','error')"><svg
+                xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 학교 디렉토리 탭 ── -->
+      <div id="tab-schools" class="tab-content">
+        <div class="board-header" style="margin-bottom: 20px;">
+          <div>
+            <h2 class="board-title">학교별 교육과정 편제</h2>
+            <p class="board-subtitle">학년도별 중학교의 교육과정 편성표를 확인할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="board-search-bar" style="margin-bottom: 24px;">
+          <label style="white-space:nowrap; margin-right:4px;">검색조건</label>
+          <select class="board-search-select" style="width:120px;">
+            <option>2027학년도</option>
+            <option>2026학년도</option>
+            <option>2025학년도</option>
+            <option>2024학년도</option>
+          </select>
+          <select id="dir-region-select" class="board-search-select" style="width:100px;" onchange="renderSchools()">
+            <option value="전체">전체지역</option>
+            <option value="춘천시">춘천시</option>
+            <option value="원주시">원주시</option>
+            <option value="강릉시">강릉시</option>
+            <option value="속초시">속초시</option>
+            <option value="삼척시">삼척시</option>
+          </select>
+          <select class="board-search-select" style="width:140px;">
+            <option>일반 중학교</option>
+            <option>특성화 중학교</option>
+            <option>특수목적 중학교</option>
+            <option>각종학교(대안학교)</option>
+            <option>기타 중학교</option>
+          </select>
+          <input type="text" id="dir-search-input" class="board-search-input" placeholder="학교명을 검색해주세요."
+            oninput="renderSchools()" style="flex:1;" />
+          <div class="board-search-btns">
+            <button class="board-btn-reset"
+              onclick="document.getElementById('dir-search-input').value=''; document.getElementById('dir-region-select').value='전체'; renderSchools();">초기화</button>
+            <button class="board-btn-search" onclick="renderSchools()">검색</button>
+          </div>
+        </div>
+
+        <div class="dir-layout">
+          <div class="dir-list-wrap">
+            <div class="dir-list-header">학교 목록 (<span id="dir-school-count">0</span>)</div>
+            <div class="dir-list" id="dir-school-list">
+              <!-- JS rendered -->
+            </div>
+          </div>
+
+          <div class="dir-detail-wrap" id="dir-school-detail">
+            <!-- JS rendered -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ════════════════════════════════════════
+     토스트 알림
+════════════════════════════════════════ -->
+  <div id="toast" class="toast success" style="display:none;"></div>
+
+  <!-- ════════════════════════════════════════
+     푸터
+════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <svg class="footer-logo-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="15" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          </svg>
+          <div>
+            <p class="footer-org">강원특별자치도교육청</p>
+
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#">이용약관</a>
+          <a href="#">개인정보처리방침</a>
+
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>우) 24223 강원특별자치도 춘천시 영서로 2854 (사농동) 강원특별자치도교육청 | 대표전화: 033-258-5400</p>
+        <p>COPYRIGHT © 강원특별자치도교육청 ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+     JavaScript
+════════════════════════════════════════ -->
+  <script>
+    // ── 학교 데이터 ──
+    const SCHOOLS = [
+      { id: 1, name: '춘천중학교', region: '춘천시', status: '승인완료', submitDate: '2026-06-15', hours: { core: 3060, creative: 306, total: 3366 } },
+      { id: 2, name: '남춘천중학교', region: '춘천시', status: '검토대기', submitDate: '2026-06-28', hours: { core: 3020, creative: 310, total: 3330 } },
+      { id: 3, name: '원주중학교', region: '원주시', status: '작성중', submitDate: '2026-07-01', hours: { core: 2900, creative: 280, total: 3180 } },
+      { id: 4, name: '강릉중학교', region: '강릉시', status: '승인완료', submitDate: '2026-06-10', hours: { core: 3060, creative: 306, total: 3366 } },
+      { id: 5, name: '설악중학교', region: '속초시', status: '반려', submitDate: '2026-06-25', hours: { core: 2800, creative: 350, total: 3150 } },
+      { id: 6, name: '속초중학교', region: '속초시', status: '검토대기', submitDate: '2026-06-29', hours: { core: 3060, creative: 306, total: 3366 } },
+      { id: 7, name: '삼척중학교', region: '삼척시', status: '작성중', submitDate: '2026-06-30', hours: { core: 3010, creative: 290, total: 3300 } },
+    ];
+
+    let currentRegion = '전체';
+
+    // ── 탭 전환 ──
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      // 메인 메뉴 활성화
+      document.querySelectorAll('.modern-nav-btn').forEach(btn => btn.classList.remove('active'));
+      // 탭 → 상위 메뉴 매핑
+      const parentMap = {
+        home: 'nav-home',
+        schools: 'nav-curriculum', bestcase: 'nav-curriculum',
+        notices: 'nav-notice-group', archive: 'nav-notice-group', schedule: 'nav-notice-group',
+        faq: 'nav-community', qna: 'nav-community'
+      };
+      if (parentMap[tabName]) document.getElementById(parentMap[tabName]).classList.add('active');
+      // 히어로·퀵링크 표시/숨기기
+      const hero = document.querySelector('.modern-hero');
+      const ql = document.querySelector('.modern-ql-wrap');
+      if (tabName === 'home') {
+        hero.style.display = '';
+        ql.style.display = '';
+      } else {
+        hero.style.display = 'none';
+        ql.style.display = 'none';
+      }
+      if (tabName === 'schools') renderSchools();
+      if (tabName === 'notices') showNoticeList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── 공지사항 상세보기 ──
+    const NOTICE_DATA = {
+      5: {
+        badge: '공지', title: '2026학년도 중학교 교육과정 편성 유의사항',
+        date: '2026-07-01', author: '관리자', views: 287,
+        content: '2026학년도 중학교 교육과정 편성과 관련하여 아래와 같이 유의사항을 안내드리오니 편성 작업 시 참고하시기 바랍니다.<br><br>' +
+          '1. 교과(군)별 기준 시수를 반드시 준수하여 편성해 주시기 바랍니다.<br>' +
+          '2. 창의적 체험활동 영역은 학교 여건에 따라 자율적으로 편성하되, 관련 지침을 확인해 주시기 바랍니다.<br>' +
+          '3. 편성표 제출 기한을 반드시 준수해 주시기 바랍니다.',
+        attach: ['2026학년도_편성_유의사항.hwp']
+      },
+      4: {
+        title: '창의적 체험활동 편성 기준 개정 안내',
+        date: '2026-06-28', author: '관리자', views: 195,
+        content: '창의적 체험활동 편성 기준이 일부 개정되어 안내드립니다. 자세한 내용은 관련 공문을 참고하시기 바랍니다.',
+        attach: []
+      },
+      3: {
+        title: '자유학기 편성표 작성 시 유의사항',
+        date: '2025-11-03', author: '관리자', views: 123,
+        content: '자유학기 편성표 작성 시 아래 유의사항을 참고하여 작성해 주시기 바랍니다.',
+        attach: ['자유학기_편성표_양식.hwp']
+      },
+      2: {
+        title: '시스템 작업 안내',
+        date: '2023-02-13', author: '관리자', views: 125,
+        content: '시스템 정기 점검 작업으로 인해 서비스 이용이 일시 중단될 수 있습니다.',
+        attach: []
+      },
+      1: {
+        title: '교육과정 편제 점검시스템 개편 안내',
+        date: '2022-11-18', author: '관리자', views: 365,
+        content: '교육과정 편제 점검시스템이 새롭게 개편되었습니다. 변경된 사항을 안내드립니다.',
+        attach: []
+      },
+    };
+
+    function showNoticeDetail(id) {
+      const data = NOTICE_DATA[id];
+      if (!data) return;
+      document.getElementById('notice-detail-title').innerText = (data.badge ? '[' + data.badge + '] ' : '') + data.title;
+      document.getElementById('notice-detail-author').innerText = data.author;
+      document.getElementById('notice-detail-date').innerText = data.date;
+      document.getElementById('notice-detail-views').innerText = data.views;
+      document.getElementById('notice-detail-content').innerHTML = data.content;
+      const attachEl = document.getElementById('notice-detail-attach');
+      attachEl.innerHTML = data.attach.length
+        ? '<div style="font-size:12px; font-weight:700; color:var(--gray-500); margin-bottom:8px;">첨부파일</div>' +
+          data.attach.map(f => '<div style="font-size:13px; color:var(--teal-600); cursor:pointer;">📎 ' + f + '</div>').join('')
+        : '';
+
+      // 다음 글 / 이전 글 (id가 클수록 최신 글)
+      const ids = Object.keys(NOTICE_DATA).map(Number).sort((a, b) => b - a);
+      const idx = ids.indexOf(id);
+      const nextId = idx > 0 ? ids[idx - 1] : null;
+      const prevId = idx < ids.length - 1 ? ids[idx + 1] : null;
+      const nextEl = document.getElementById('notice-detail-next');
+      const prevEl = document.getElementById('notice-detail-prev');
+      nextEl.innerHTML = nextId
+        ? '<a href="javascript:void(0)" onclick="showNoticeDetail(' + nextId + ')" style="color:var(--gray-700); text-decoration:none;">' + NOTICE_DATA[nextId].title + '</a>'
+        : '다음 글이 존재하지 않습니다.';
+      prevEl.innerHTML = prevId
+        ? '<a href="javascript:void(0)" onclick="showNoticeDetail(' + prevId + ')" style="color:var(--gray-700); text-decoration:none;">' + NOTICE_DATA[prevId].title + '</a>'
+        : '이전 글이 존재하지 않습니다.';
+
+      document.getElementById('notice-list-view').style.display = 'none';
+      document.getElementById('notice-detail-view').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showNoticeList() {
+      document.getElementById('notice-detail-view').style.display = 'none';
+      document.getElementById('notice-list-view').style.display = 'block';
+    }
+
+    // ── FAQ 아코디언 ──
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+      // 모두 닫기
+      document.querySelectorAll('.faq-item').forEach(fi => {
+        fi.classList.remove('open');
+        fi.querySelector('.faq-answer').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+
+    // ── 학교 목록 렌더링 ──
+    let currentSchoolId = null;
+
+    function renderSchools() {
+      const regionEl = document.getElementById('dir-region-select');
+      const searchEl = document.getElementById('dir-search-input');
+
+      const region = regionEl ? regionEl.value : '전체';
+      const query = searchEl ? searchEl.value.toLowerCase() : '';
+
+      const filtered = SCHOOLS.filter(s => {
+        const matchSearch = s.name.toLowerCase().includes(query);
+        const matchRegion = region === '전체' || s.region === region;
+        return matchSearch && matchRegion;
+      });
+
+      const listEl = document.getElementById('dir-school-list');
+      const countEl = document.getElementById('dir-school-count');
+      if (countEl) countEl.innerText = filtered.length;
+
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--gray-500);font-size:14px;">결과가 없습니다.</div>';
+        const detailEl = document.getElementById('dir-school-detail');
+        if (detailEl) detailEl.innerHTML = '';
+        return;
+      }
+
+      const statusClass = { '승인완료': 'approved', '검토대기': 'review', '작성중': 'writing', '반려': 'rejected' };
+
+      listEl.innerHTML = filtered.map(s => {
+        const actClass = currentSchoolId === s.id ? 'active' : '';
+        const reg = s.region;
+        return '<div class="dir-list-item ' + actClass + '" onclick="selectSchool(' + s.id + ')">' +
+          '<div class="dir-list-info">' +
+          '<div class="dir-list-top">' +
+          '<span class="dir-list-name">' + s.name + '</span>' +
+          '<span class="dir-list-date">' + s.submitDate + '</span>' +
+          '</div>' +
+          '<div class="dir-list-badges">' +
+          '<span class="dir-list-badge">2026학년도</span>' +
+          '<span class="dir-list-badge">' + reg + '</span>' +
+          '<span class="dir-list-badge">일반 중학교</span>' +
+          '</div>' +
+          '</div>' +
+          '</div>';
+      }).join('');
+
+      if (!currentSchoolId || !filtered.find(s => s.id === currentSchoolId)) {
+        selectSchool(filtered[0].id, true);
+      } else {
+        renderSchoolDetail(currentSchoolId);
+      }
+    }
+
+    function selectSchool(id, skipListUpdate) {
+      currentSchoolId = id;
+      if (!skipListUpdate) {
+        const listEl = document.getElementById('dir-school-list');
+        if (listEl) {
+          Array.from(listEl.children).forEach(el => {
+            if (el.getAttribute('onclick') === 'selectSchool(' + id + ')') {
+              el.classList.add('active');
+            } else {
+              el.classList.remove('active');
+            }
+          });
+        }
+      }
+      renderSchoolDetail(id);
+    }
+
+    function renderSchoolDetail(id) {
+      const school = SCHOOLS.find(s => s.id === id);
+      const detailEl = document.getElementById('dir-school-detail');
+      if (!school || !detailEl) return;
+
+      detailEl.innerHTML =
+        '<div class="dir-detail-header">' +
+        '<div class="dir-detail-title-box">' +
+        '<span class="dir-detail-year"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg> 2026학년도 편성표</span>' +
+        '<span class="dir-detail-school">' + school.name + '</span>' +
+        '</div>' +
+        '<div class="dir-detail-actions">' +
+        '<button class="dir-print-btn" onclick="showToast(&apos;엑셀파일 형식의 편성표를 다운로드합니다.&apos;)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg> 다운로드</button>' +
+        '<button class="dir-primary-btn" onclick="openDetailModal()">상세보기 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg></button>' +
+        '</div>' +
+        '</div>' +
+        '<table class="dir-table">' +
+        '<thead>' +
+        '<tr>' +
+        '<th>구분</th>' +
+        '<th>교과 / 활동</th>' +
+        '<th>1학년</th>' +
+        '<th>2학년</th>' +
+        '<th>3학년</th>' +
+        '<th>이수시수</th>' +
+        '</tr>' +
+        '</thead>' +
+        '<tbody>' +
+        '<tr><td class="center" rowspan="8"><span class="cat-badge core">교과(군)</span></td><td class="left">국어</td><td class="num">170</td><td class="num">132</td><td class="num">136</td><td class="num">438</td></tr>' +
+        '<tr><td class="left">사회/역사/도덕</td><td class="num">153</td><td class="num">165</td><td class="num">136</td><td class="num">454</td></tr>' +
+        '<tr><td class="left">수학</td><td class="num">136</td><td class="num">132</td><td class="num">119</td><td class="num">387</td></tr>' +
+        '<tr><td class="left">과학/기술·가정/정보</td><td class="num">170</td><td class="num">226</td><td class="num">204</td><td class="num">640</td></tr>' +
+        '<tr><td class="left">체육</td><td class="num">102</td><td class="num">102</td><td class="num">102</td><td class="num">306</td></tr>' +
+        '<tr><td class="left">예술(음악/미술)</td><td class="num">68</td><td class="num">102</td><td class="num">102</td><td class="num">272</td></tr>' +
+        '<tr><td class="left">영어</td><td class="num">102</td><td class="num">99</td><td class="num">136</td><td class="num">337</td></tr>' +
+        '<tr><td class="left">선택</td><td class="num">85</td><td class="num">33</td><td class="num">17</td><td class="num">203</td></tr>' +
+        '<tr><td class="center"><span class="cat-badge creative">창의적 체험활동</span></td><td class="left">자율·동아리·봉사·진로</td><td class="num">136</td><td class="num">91</td><td class="num">102</td><td class="num">329</td></tr>' +
+        '<tr><td class="center"><span class="cat-badge sport">스포츠클럽활동</span></td><td class="left">창체활용, 교과감축, 창체순증</td><td class="num">34</td><td class="num">34</td><td class="num">68</td><td class="num">340</td></tr>' +
+        '<tr><td class="center"><span class="cat-badge free">자유학기 활동</span></td><td class="left">진로탐색활동, 주제선택활동</td><td class="num">102</td><td class="num">0</td><td class="num">0</td><td class="num">102</td></tr>' +
+        '<tr class="total-row">' +
+        '<td colspan="2" class="center" style="letter-spacing:0.5px;">수업시수 총계</td>' +
+        '<td class="num">1,122</td><td class="num">1,122</td><td class="num">1,122</td><td class="num" style="font-size:16px; color:#a7f3d0;">3,366</td>' +
+        '</tr>' +
+        '</tbody>' +
+        '</table>';
+    }
+
+    // ── 토스트 알림 ──
+    function showToast(msg, type) {
+      type = type || 'success';
+      const toast = document.getElementById('toast');
+      const icon = type === 'success'
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      toast.className = 'toast ' + type;
+      toast.innerHTML = icon + '<span>' + msg + '</span>';
+      toast.style.display = 'flex';
+      toast.classList.remove('hide');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hide');
+        setTimeout(() => { toast.style.display = 'none'; }, 500);
+      }, 4000);
+    }
+
+    // ── 채널 스위치 ──
+    function switchChannel(ch) {
+      const sw = document.getElementById('ch-switch');
+      const ind = document.getElementById('ch-indicator');
+      const btnM = document.getElementById('ch-middle');
+      const btnH = document.getElementById('ch-high');
+
+      if (ch === 'high') {
+        showToast('고등학교 채널은 현재 준비 중입니다.', 'error');
+        return; // 고등학교는 미구현 – 전환하지 않음
+      }
+
+      // 중학교 선택
+      btnM.classList.add('active');
+      btnH.classList.remove('active');
+      ind.style.transform = 'translateX(0)';
+      ind.style.width = btnM.offsetWidth + 'px';
+    }
+
+    // 인디케이터 초기 위치·크기 설정
+    function initSwitch() {
+      const ind = document.getElementById('ch-indicator');
+      const btnM = document.getElementById('ch-middle');
+      ind.style.width = btnM.offsetWidth + 'px';
+    }
+
+    // ── 상세 모달 ──
+    function openDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.style.display = 'flex';
+      setTimeout(() => { modal.classList.add('show'); }, 10);
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('show');
+      setTimeout(() => { modal.style.display = 'none'; }, 300);
+    }
+
+    function openScheduleModal() {
+      const modal = document.getElementById('schedule-modal');
+      modal.style.display = 'flex';
+      setTimeout(() => { modal.classList.add('show'); }, 10);
+    }
+
+    function closeScheduleModal() {
+      const modal = document.getElementById('schedule-modal');
+      modal.classList.remove('show');
+      setTimeout(() => { modal.style.display = 'none'; }, 300);
+    }
+
+    function switchDetailTab(btn, tabId) {
+      document.querySelectorAll('.detail-modal-tab').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      showToast(tabId + ' 화면으로 전환되었습니다.');
+    }
+
+    // ── 초기화 ──
+    renderSchools();
+    initSwitch();
+  </script>
+
+  <!-- ── 일정 상세 모달 HTML ── -->
+  <div id="schedule-modal" class="detail-modal-overlay">
+    <div class="detail-modal" style="max-width: 500px; height: auto;">
+      <div class="detail-modal-header">
+        <div class="detail-modal-title">일정 상세 정보</div>
+        <button class="detail-modal-close" onclick="closeScheduleModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="detail-modal-body" style="padding: 24px;">
+        <h3 style="font-size: 18px; color: #0f172a; margin-bottom: 12px; font-weight: 700;">최종 편성표 교육정보시스템(NEIS) 등록 마감
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+          <p style="font-size: 14px; color: #475569; margin: 0;"><strong>일정:</strong> 2026-08-01 ~ 2026-08-15</p>
+          <p style="font-size: 14px; color: #475569; margin: 0;"><strong>상태:</strong>
+            <span
+              style="background:#f1f5f9;color:#475569;padding:4px 8px;border-radius:12px;font-size:12px; font-weight:600; display: inline-block;">D-45
+              (예정)</span>
+          </p>
+          <p style="font-size: 14px; color: #475569; margin: 0; display: flex; align-items: center; gap: 8px;">
+            <strong>첨부파일:</strong>
+            <a href="#"
+              style="color: #0d9488; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: #f0fdfa; padding: 2px 8px; border-radius: 4px; border: 1px solid #ccfbf1;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+              NEIS_등록_매뉴얼.pdf
+            </a>
+          </p>
+        </div>
+        <div
+          style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; font-size: 14px; color: #334155; line-height: 1.6;">
+          각 학교는 2026학년도 1학기 최종 교육과정 편성표를 기한 내에 NEIS 시스템에 등록 완료해 주시기 바랍니다.<br><br>
+          <strong style="color: #0f172a;">※ 유의사항:</strong><br>
+          등록 후 변경이 불가능하므로, 반드시 사전 컨설팅 결과를 모두 반영하여 확정된 버전을 등록해야 합니다.
+        </div>
+        <div style="margin-top: 24px; text-align: right;">
+          <button onclick="closeScheduleModal()"
+            style="padding: 8px 16px; background: #0d9488; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 상세 모달 HTML ── -->
+  <div id="detail-modal" class="detail-modal-overlay">
+    <div class="detail-modal">
+      <div class="detail-modal-header">
+        <div class="detail-modal-title" id="detail-modal-title">2026학년도 중학교 신입생 교육과정 편성표</div>
+        <button class="detail-modal-close" onclick="closeDetailModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="detail-modal-body">
+        <div class="detail-modal-tabs">
+          <div class="detail-modal-tab active" onclick="switchDetailTab(this, '전체보기')">전체보기</div>
+          <div class="detail-modal-tab" onclick="switchDetailTab(this, '1학년')">1학년</div>
+          <div class="detail-modal-tab" onclick="switchDetailTab(this, '2학년')">2학년</div>
+          <div class="detail-modal-tab" onclick="switchDetailTab(this, '3학년')">3학년</div>
+        </div>
+        <div class="detail-modal-content">
+          <table class="detail-modal-table">
+            <thead>
+              <tr>
+                <th rowspan="3" colspan="2">구분</th>
+                <th rowspan="3">과목명</th>
+                <th rowspan="3">기준<br>시수</th>
+                <th rowspan="3">이수<br>시수</th>
+                <th rowspan="3">세부<br>이수<br>시수</th>
+                <th colspan="4" class="col-group-header">1학년</th>
+                <th colspan="4" class="col-group-header">2학년</th>
+                <th colspan="4" class="col-group-header">3학년</th>
+                <th rowspan="3">교과<br>시수<br>증감</th>
+              </tr>
+              <tr>
+                <th colspan="2">1학기</th>
+                <th colspan="2">2학기</th>
+                <th colspan="2">1학기</th>
+                <th colspan="2">2학기</th>
+                <th colspan="2">1학기</th>
+                <th colspan="2">2학기</th>
+              </tr>
+              <tr>
+                <th>과목</th>
+                <th>계</th>
+                <th>과목</th>
+                <th>자유<br>학기</th>
+                <th>과목</th>
+                <th>계</th>
+                <th>과목</th>
+                <th>계</th>
+                <th>과목</th>
+                <th>계</th>
+                <th>과목</th>
+                <th>계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="8" style="writing-mode: vertical-rl; text-orientation: upright; font-weight:700;">교과(군)
+                </td>
+                <td>국어</td>
+                <td class="left">국어</td>
+                <td>442</td>
+                <td>438</td>
+                <td>438</td>
+                <td class="bg-yellow">85</td>
+                <td class="bg-yellow">85</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td>▼4</td>
+              </tr>
+              <tr>
+                <td rowspan="3">사회</td>
+                <td class="left">사회</td>
+                <td rowspan="3">510</td>
+                <td rowspan="3">454</td>
+                <td>170</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">51</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td rowspan="3">▼56</td>
+              </tr>
+              <tr>
+                <td class="left">역사</td>
+                <td>167</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">48</td>
+                <td class="bg-yellow">48</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+              </tr>
+              <tr>
+                <td class="left">도덕</td>
+                <td>117</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">32</td>
+                <td class="bg-yellow">32</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>수학</td>
+                <td class="left">수학</td>
+                <td>374</td>
+                <td>387</td>
+                <td>387</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">51</td>
+                <td>▲13</td>
+              </tr>
+              <tr>
+                <td rowspan="3">과학/<br>기술·가정/<br>정보</td>
+                <td class="left">과학</td>
+                <td rowspan="3">680</td>
+                <td rowspan="3">640</td>
+                <td>370</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">51</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">17</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">64</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td class="bg-yellow">68</td>
+                <td rowspan="3">▼40</td>
+              </tr>
+              <tr>
+                <td class="left">기술·가정</td>
+                <td>202</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td></td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">32</td>
+                <td class="bg-yellow">32</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+              </tr>
+              <tr>
+                <td class="left">정보</td>
+                <td>68</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td class="bg-yellow">34</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function toggleSort(th) {
+      const icon = th.querySelector('.sort-icon');
+      if (!icon) return;
+      if (icon.innerText === '⇅') {
+        icon.innerText = '▼';
+        icon.style.color = '#0d9488';
+      } else if (icon.innerText === '▼') {
+        icon.innerText = '▲';
+        icon.style.color = '#0d9488';
+      } else {
+        icon.innerText = '⇅';
+        icon.style.color = '#94a3b8';
+      }
+    }
+    function toggleScheduleView(type, btn) {
+      const btns = btn.parentElement.querySelectorAll('.cal-toggle-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const gridView = document.getElementById('cal-grid-view');
+      const listView = document.getElementById('cal-list-view');
+
+      if (type === 'calendar') {
+        gridView.style.display = 'grid';
+        listView.style.display = 'none';
+      } else {
+        gridView.style.display = 'none';
+        listView.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+
+</html>
